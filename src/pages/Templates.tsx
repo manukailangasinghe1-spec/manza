@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AdSlot } from '../components/AdSlot';
+import { AdSlot, SponsoredLink } from '../components/AdSlot';
 import { LiveClip } from '../components/LiveClip';
 import { usePage } from '../components/Layout';
 import { TEMPLATES, clip, type Template } from '../data/templates';
@@ -42,6 +42,7 @@ export function Templates() {
         </div>
         <div className="ad-band"><AdSlot slot="templatesTop" className="ad-wide" /></div>
         <div className="tpl-grid">{list.map(t => <TemplateCard key={t.id} t={t} />)}</div>
+        <SponsoredLink />
         <div className="how-import">
           <h2>How to use a style file</h2>
           <ol>

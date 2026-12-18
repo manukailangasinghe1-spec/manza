@@ -315,6 +315,8 @@ button.btn { font-family: var(--body); }
 .releases h2 { margin: 0 0 8px; font-size: 1.3rem; }
 .releases ul { margin: 0; color: var(--smoke); }
 @media (max-width: 560px) { .releases > li { grid-template-columns: 1fr; gap: 6px; } }
-.sponsored{margin:1rem 0;text-align:center;font-size:.95rem}
-.sponsored a{color:inherit;text-decoration:underline}
+.sponsored{margin:1.5rem auto;max-width:520px;padding:1rem;border:1px dashed rgba(255,255,255,.25);border-radius:12px;text-align:center;font-size:.95rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.sponsored-btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;background:rgba(255,255,255,.1);color:inherit;font-weight:600;text-decoration:none}
+.sponsored-btn:hover,.sponsored-btn:focus-visible{background:rgba(255,255,255,.18)}
+.sponsored small{opacity:.6;font-size:.8rem}
 

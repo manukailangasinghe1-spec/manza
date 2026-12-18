@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AdSlot } from '../components/AdSlot';
+import { AdSlot, SponsoredLink } from '../components/AdSlot';
 import { JsonLd, usePage } from '../components/Layout';
 import { GUIDES, guideBySlug, type Guide } from '../data/guides';
 import { NotFound } from './Legal';
@@ -83,6 +83,7 @@ export function GuidePage() {
         <div className="prose" onClick={onClick} dangerouslySetInnerHTML={{ __html: g.html }} />
         <Share url={url} title={g.title} />
         <div className="ad-band"><AdSlot slot="guideBottom" className="ad-wide" /></div>
+        <SponsoredLink />
         <aside className="cta-box">
           <div><h2>Try it yourself</h2><p>Manza is free for Windows 10 and 11.</p></div>
           <Link className="btn btn-main" to="/#download">Download free</Link>

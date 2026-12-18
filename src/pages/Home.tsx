@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONFIG } from '../config';
-import { AdSlot } from '../components/AdSlot';
+import { AdSlot, SponsoredLink } from '../components/AdSlot';
 import { DownloadIcon, JsonLd, usePage } from '../components/Layout';
 import { LiveClip } from '../components/LiveClip';
 import { FAQ, FEATURES, GALLERY, STEPS } from '../data/site';
@@ -206,6 +206,7 @@ export function Home() {
       </section>
 
       <div className="wrap ad-band"><AdSlot slot="homeBottom" className="ad-wide" /></div>
+      <div className="wrap"><SponsoredLink /></div>
 
       <section className="get" id="download" aria-labelledby="get-h">
         <div className="wrap">

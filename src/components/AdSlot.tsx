@@ -86,12 +86,17 @@ function AdsterraUnit({ slot, className = '', minHeight }: Props) {
 /** A clearly labelled sponsored link (Adsterra Direct Link). Shows nothing until one is set. */
 export function SponsoredLink({ className = '' }: { className?: string }) {
   const url = CONFIG.adsterra.directLink;
-  if (!url || !useAdsterra() || !isLive()) return null;
+  if (!useAdsterra()) return null;
+  const live = isLive();
+  if (!live && !isLocal()) return null;
   return (
-    <p className={'sponsored ' + className}>
-      <span className="ad-label">Sponsored</span>{' '}
-      <a href={url} target="_blank" rel="sponsored noopener">See today's offer from our sponsor</a>
-    </p>
+    <div className={'sponsored ' + className}>
+      <span className="ad-label">Sponsored</span>
+      <a className="sponsored-btn" href={live && url ? url : '#'} target="_blank" rel="sponsored noopener">
+        See today's offer from our sponsor
+      </a>
+      <small>Opens an advertiser's page in a new tab.</small>
+    </div>
   );
 }
 
