@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CONFIG } from '../config';
-import { AdSlot } from '../components/AdSlot';
+import { AdSlot, SponsoredLink } from '../components/AdSlot';
 import { DownloadIcon, usePage } from '../components/Layout';
 import { TEMPLATES } from '../data/templates';
 
@@ -85,6 +85,7 @@ function DownloadItem() {
             </div>
           </div>
           <div className="ad-band"><AdSlot slot="downloadBottom" /></div>
+          <SponsoredLink />
         </div>
         <aside className="dl-side"><AdSlot slot="downloadSide" minHeight={600} /></aside>
       </div>

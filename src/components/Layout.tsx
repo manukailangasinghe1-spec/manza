@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { loadAdsterraGlobals } from './AdSlot';
 
 export function DownloadIcon() {
   return (
@@ -93,6 +94,7 @@ function Footer() {
 }
 
 export function Layout() {
+  useEffect(() => { loadAdsterraGlobals(); }, []);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
