@@ -42,19 +42,19 @@ const keyOf = (src: string) => (src.match(/\/([0-9a-f]{20,})(?:\/invoke\.js)?\/?
 
 /**
  * Adsterra banners set a global (atOptions) and write into the page where they run, so two on one page
- * would fight. Each one runs in its own small frame instead: /ad-frame.html, a page on this site, so the
+ * would fight. Each one runs in its own small frame instead: /ad-frame, a page on this site, so the
  * ad network sees manza.online (the approved site) as the address.
  */
 function frameDoc(kind: 'wide' | 'box' | 'native', phone: boolean) {
   const a = CONFIG.adsterra;
   if (kind === 'native') {
     if (!a.native || !keyOf(a.native)) return null;
-    return { w: '100%', h: 300, url: '/ad-frame.html?native=1&src=' + encodeURIComponent(a.native) };
+    return { w: '100%', h: 300, url: '/ad-frame?native=1&src=' + encodeURIComponent(a.native) };
   }
   const pick = kind === 'box' ? { src: a.banner300, w: 300, h: 250 }
     : phone || !a.banner728 ? { src: a.banner320, w: 320, h: 50 } : { src: a.banner728, w: 728, h: 90 };
   if (!pick.src || !keyOf(pick.src)) return null;
-  return { w: pick.w, h: pick.h, url: `/ad-frame.html?w=${pick.w}&h=${pick.h}&src=` + encodeURIComponent(pick.src) };
+  return { w: pick.w, h: pick.h, url: `/ad-frame?w=${pick.w}&h=${pick.h}&src=` + encodeURIComponent(pick.src) };
 }
 
 function AdsterraUnit({ slot, className = '', minHeight }: Props) {
