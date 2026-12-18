@@ -21,7 +21,11 @@ export function Logo() {
 /** Sets the browser tab title and the page description for each page. */
 export function usePage(title: string | null, description?: string) {
   useEffect(() => {
-    document.title = title ? `${title} | Manza` : 'Manza';
+    document.title = title ? `${title} | Manza` : 'Manza: free AI video maker for Windows';
+    // One canonical address per page, so Google does not split it across pages.dev, www and query strings.
+    let canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+    canon.href = 'https://manza.online' + (window.location.pathname === '/' ? '/' : window.location.pathname.replace(/\/$/, ''));
     if (description) document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   }, [title, description]);
 }
