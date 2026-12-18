@@ -42,25 +42,19 @@ const keyOf = (src: string) => (src.match(/\/([0-9a-f]{20,})(?:\/invoke\.js)?\/?
 
 /**
  * Adsterra banners set a global (atOptions) and write into the page where they run, so two on one page
- * would fight. Each one runs in its own small frame instead.
+ * would fight. Each one runs in its own small frame instead: /ad-frame.html, a page on this site, so the
+ * ad network sees manza.online (the approved site) as the address.
  */
 function frameDoc(kind: 'wide' | 'box' | 'native', phone: boolean) {
   const a = CONFIG.adsterra;
   if (kind === 'native') {
-    if (!a.native) return null;
-    return {
-      w: '100%', h: 300,
-      html: `<script async data-cfasync="false" src="${a.native}"></script><div id="container-${keyOf(a.native)}"></div>`
-    };
+    if (!a.native || !keyOf(a.native)) return null;
+    return { w: '100%', h: 300, url: '/ad-frame.html?native=1&src=' + encodeURIComponent(a.native) };
   }
   const pick = kind === 'box' ? { src: a.banner300, w: 300, h: 250 }
     : phone || !a.banner728 ? { src: a.banner320, w: 320, h: 50 } : { src: a.banner728, w: 728, h: 90 };
-  if (!pick.src) return null;
-  return {
-    w: pick.w, h: pick.h,
-    html: `<script>atOptions={'key':'${keyOf(pick.src)}','format':'iframe','height':${pick.h},'width':${pick.w},'params':{}};</script>` +
-      `<script data-cfasync="false" src="${pick.src}"></script>`
-  };
+  if (!pick.src || !keyOf(pick.src)) return null;
+  return { w: pick.w, h: pick.h, url: `/ad-frame.html?w=${pick.w}&h=${pick.h}&src=` + encodeURIComponent(pick.src) };
 }
 
 function AdsterraUnit({ slot, className = '', minHeight }: Props) {
@@ -80,11 +74,10 @@ function AdsterraUnit({ slot, className = '', minHeight }: Props) {
   }, [kind]);
 
   if (!doc) return null;
-  const body = `<!doctype html><html><head><base target="_blank"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}</style></head><body>${doc.html}</body></html>`;
   return (
     <div className={'ad ' + className} style={{ minHeight }}>
       <span className="ad-label">Advertisement</span>
-      <iframe ref={ref} title="Advertisement" srcDoc={body} scrolling="no"
+      <iframe ref={ref} title="Advertisement" src={doc.url} scrolling="no" loading="lazy"
         style={{ width: doc.w, maxWidth: '100%', height: doc.h, border: 0, display: 'block', margin: '0 auto' }} />
     </div>
   );
