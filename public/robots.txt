@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manza.online/sitemap.xml
