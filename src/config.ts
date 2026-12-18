@@ -17,7 +17,7 @@ export const CONFIG = {
   size: '1.5 GB',
   released: 'December 2026',
 
-  // Seconds people wait on the download page before the download starts.
+  // Seconds people wait on the download page before the download button appears.
   waitSeconds: 10,
 
   // Shown on the contact page and in the privacy policy.

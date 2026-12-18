@@ -45,11 +45,7 @@ function DownloadItem() {
     return () => clearInterval(t);
   }, [done]);
 
-  useEffect(() => {
-    if (!done) return;
-    const a = document.createElement('a');
-    a.href = item.url; a.download = item.fileName; document.body.appendChild(a); a.click(); a.remove();
-  }, [done, item.url, item.fileName]);
+  const [clicked, setClicked] = useState(false);
 
   return (
     <main id="main" className="dl">
@@ -59,8 +55,8 @@ function DownloadItem() {
           <div className="dl-card">
             {!done ? (
               <div>
-                <h1 className="dl-h">Your download starts in a moment</h1>
-                <p className="muted">{item.name} is being prepared.</p>
+                <h1 className="dl-h">Your download is almost ready</h1>
+                <p className="muted">{item.name} is being prepared. The download button appears when the timer ends.</p>
                 <div className="ring" role="timer" aria-live="polite" aria-label={`${left} seconds left`}>
                   <svg viewBox="0 0 200 200" aria-hidden="true">
                     <circle className="bg" cx="100" cy="100" r="88" />
@@ -72,9 +68,20 @@ function DownloadItem() {
               </div>
             ) : (
               <div>
-                <h1 className="dl-h">Your download has started</h1>
-                <p className="muted">Check the downloads bar of your browser. The file is called {item.fileName}.</p>
-                <a className="btn btn-main btn-xl" href={item.url} download={item.fileName}><DownloadIcon />Download didn't start? Click here</a>
+                {!clicked ? (
+                  <>
+                    <h1 className="dl-h">Your download is ready</h1>
+                    <p className="muted">{item.name}{item.size ? `, ${item.size}` : ''}. Click the button to save {item.fileName}.</p>
+                  </>
+                ) : (
+                  <>
+                    <h1 className="dl-h">Your download has started</h1>
+                    <p className="muted">Check the downloads bar of your browser. The file is called {item.fileName}. Didn't start? Click the button again.</p>
+                  </>
+                )}
+                <a className="btn btn-main btn-xl" href={item.url} download={item.fileName} onClick={() => setClicked(true)}>
+                  <DownloadIcon />Download now
+                </a>
               </div>
             )}
             <div className="info">{item.info.filter(Boolean).map(x => <span key={x}>{x}</span>)}</div>
